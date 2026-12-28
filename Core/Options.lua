@@ -14,7 +14,8 @@ local db = ns.db
 -- sub-tab, and threat, the target highlight and the nameplate health bar
 -- style on its Threat sub-tab). The page is its own window, opened and closed
 -- with /wu or the minimap icon, so it opens in combat too (Blizzard's
--- Settings panel won't). Drag it to move it; Escape or the X closes it. A
+-- Settings panel won't). Drag it to move it, or its bottom right corner to
+-- scale it; Escape or the X closes it. A
 -- sidebar on the left picks the tab, with each tab's sub-tabs listed under it.
 -- The window's colors are one of four themes, picked on the General tab
 -- (Options window > Colors): Standard (the game's own menu look, default),
@@ -28,6 +29,7 @@ local db = ns.db
 --   list's size)
 --------------------------------------------------------------------------------
 local WIDTH, HEIGHT, NAV_W, HEAD_H = 840, 640, 150, 40
+local MIN_SCALE, MAX_SCALE = 0.5, 2
 local WHITE = "Interface\\Buttons\\WHITE8X8"
 -- Window colors per theme (db.optTheme, see ns.LISTS.optTheme in Core.lua),
 -- as RRGGBB: window, header and sidebar backgrounds, the border and rule
@@ -75,6 +77,50 @@ local function Repaint()
   for _, fn in ipairs(paints) do fn(t) end
 end
 
+-- Scales the window to db.optScale, or as large as fits the screen.
+local function ApplyScale()
+  opt:SetScale(math.min(db.optScale, UIParent:GetWidth() / WIDTH, UIParent:GetHeight() / HEIGHT))
+end
+
+-- Adds the corner grip that scales the window while dragged. The top left
+-- corner stays put, and the text and controls scale with the window.
+local function AddScaleGrip()
+  local grip = CreateFrame("Button", nil, opt)
+  grip:SetSize(16, 16)
+  grip:SetPoint("BOTTOMRIGHT", -6, 6)
+  grip:SetNormalTexture("Interface\\ChatFrame\\UI-ChatIM-SizeGrabber-Up")
+  grip:SetHighlightTexture("Interface\\ChatFrame\\UI-ChatIM-SizeGrabber-Highlight")
+  grip:SetPushedTexture("Interface\\ChatFrame\\UI-ChatIM-SizeGrabber-Down")
+  local left, top, startScale, startReach -- the window's corner and scale when the drag began
+  -- How far the cursor is right of and below the window's top left corner.
+  local function Reach()
+    local x, y = GetCursorPosition()
+    local ui = UIParent:GetEffectiveScale()
+    return x / ui - left + top - y / ui
+  end
+  local function Follow()
+    db.optScale = math.max(MIN_SCALE, math.min(MAX_SCALE, startScale * Reach() / startReach))
+    ApplyScale()
+    local scale = opt:GetScale() -- offsets are in the window's own scale
+    opt:ClearAllPoints()
+    opt:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", left / scale, top / scale)
+  end
+  local function Stop()
+    if not left then return end
+    grip:SetScript("OnUpdate", nil)
+    db.optScale, left = opt:GetScale(), nil -- not more than fit on the screen
+  end
+  grip:SetScript("OnMouseDown", function(_, button)
+    if button ~= "LeftButton" then return end
+    startScale = opt:GetScale()
+    left, top = opt:GetLeft() * startScale, opt:GetTop() * startScale
+    startReach = Reach()
+    grip:SetScript("OnUpdate", Follow)
+  end)
+  grip:SetScript("OnMouseUp", Stop)
+  grip:SetScript("OnHide", Stop)
+end
+
 -- Shows the options window, or hides it when shown is false. Used by the combat text Move mode.
 function ns.ShowOptions(shown)
   opt:SetShown(shown ~= false)
@@ -111,7 +157,11 @@ function ns.BuildOptions()
   opt:SetScript("OnDragStart", opt.StartMoving)
   opt:SetScript("OnDragStop", opt.StopMovingOrSizing)
   opt:Hide()
-  opt:SetScript("OnShow", Repaint)
+  opt:SetScript("OnShow", function()
+    Repaint()
+    ApplyScale()
+  end)
+  AddScaleGrip()
   tinsert(UISpecialFrames, "WUOptionsFrame")
   local close = CreateFrame("Button", nil, opt, "UIPanelCloseButton")
   close:SetPoint("TOPRIGHT", -2, -4)
@@ -1640,6 +1690,7 @@ function ns.BuildOptions()
     elseif msg == "reset" then
       wipe(db)
       ns.LoadDB()
+      ApplyScale()
       ns.RefreshMinimap()
       ns.RefreshRange()
       ns.RefreshArmor()

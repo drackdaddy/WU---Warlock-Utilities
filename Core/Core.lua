@@ -38,7 +38,7 @@ local LEM = ns.LibEditMode
 --------------------------------------------------------------------------------
 local defaults = {
   minimapOff = false, minimapAngle = 225, -- minimap icon; angle in degrees, counterclockwise from the right
-  optTheme = "std", -- options window colors (see Options.lua)
+  optTheme = "std", optScale = 1, -- options window colors and scale (see Options.lua)
   tooltipIds = false, -- item and spell IDs on tooltips, off by default (see TooltipIDs.lua)
   rangeOff = false, rangeOocOff = false, -- range display on; shown out of combat
   rangeLook = "tape", rangeTextFont = "changa", rangeSize = 32, -- rangeSize: number font size

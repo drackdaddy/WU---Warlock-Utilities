@@ -265,7 +265,7 @@ Off until you turn it on (**Turn on Threat**) on the **Threat** sub-tab under **
 
 ## Options
 
-`/wu` or the minimap icon opens the options in their own window, in or out of combat; type `/wu` or click the icon again, press **Esc** or click the **X** to close it. Drag the window to move it. The sidebar on the left picks a tab, with its sub-tabs listed under it. **Colors** under **Options window** on the General tab sets the window's theme: Standard (default; the game's own menu look), Affliction, Demonology or Destruction.
+`/wu` or the minimap icon opens the options in their own window, in or out of combat; type `/wu` or click the icon again, press **Esc** or click the **X** to close it. Drag the window to move it, or drag its bottom right corner to make everything in it larger or smaller (50% to 200%, up to the size of your screen; saved per character). The sidebar on the left picks a tab, with its sub-tabs listed under it. **Colors** under **Options window** on the General tab sets the window's theme: Standard (default; the game's own menu look), Affliction, Demonology or Destruction.
 
 **Change Log** at the top right shows what changed in each version. The same list is in `CHANGELOG.md`.
 
