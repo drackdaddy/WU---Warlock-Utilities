@@ -1,0 +1,33 @@
+## Interface: 16001
+## Title: WU - Warlock Utilities
+## Notes: A tracker for your Corruption, Bane, Immolate, Siphon Life and Curse on the target, a Demon Armor timer on the player frame, audio alerts, a cooldown bar with the warlock and demon abilities you pick, a custom cooldown bar for any spell or item, a range display showing Fear and casting range, trinket and usable gear bars with swapping, moving the game's combat text, a ring around the cursor (off until turned on), threat colors and numbers on nameplates with a threat list that shows who is about to take aggro, a target highlight and a Modern or Classic nameplate health bar (off until turned on) and a minimap icon to open the options.
+## Author: WU
+## Version: 1.0.0
+## IconTexture: Interface\AddOns\WU - Warlock Utilities\Assets\icon
+## SavedVariablesPerCharacter: WUWarlockDB
+## Dependencies: Blizzard_AuraContainer
+
+Libs\LibEditMode\namespaced.lua
+Libs\LibEditMode\embed.xml
+
+Core\Core.lua
+Modules\TooltipIDs.lua
+Modules\Range\RangeEstimator.lua
+Modules\Range\RangeTape.lua
+Modules\Range\Range.lua
+Modules\ArmorTimer.lua
+Modules\Debuffs.lua
+Modules\Alerts.lua
+Modules\Cooldowns\CooldownLook.lua
+Modules\Cooldowns\CooldownBar.lua
+Modules\Cooldowns\CustomBar.lua
+Modules\Trinkets\Trinkets.lua
+Modules\Trinkets\TrinketAuto.lua
+Modules\CombatText.lua
+Modules\Cursor.lua
+Modules\Threat.lua
+Modules\TargetHighlight.lua
+Modules\NameplateBar.lua
+Core\Minimap.lua
+Core\Changelog.lua
+Core\Options.lua
